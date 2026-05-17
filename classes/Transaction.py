@@ -18,20 +18,32 @@ class Transaction:
         self.__date = datetime.strptime(raw_date, TRANSACTIONS_DATE_FORMAT).date()
         self.__amount = float(raw_amount)             # positive? = payment towards mortgage
         # self.__account_number = int(raw_account_number)
-        # self.__transaction_type = raw_transaction_type
-        # self.__transaction_details = raw_transaction_details
+        self.__transaction_type = raw_transaction_type
+        self.__transaction_details = raw_transaction_details
         # self.__balance = float(raw_balance)
         # self.__category = raw_category
         # self.__merchant_name = raw_merchant_name
         self.__comments = comments
     
     def print_tx_details(self):
-        print(f"{self.__source} transaction on {self.__date}: ${format_currency(self.__amount)} ({self.transaction_details})")
+        print(f"{self.__source} transaction on {self.__date}: ${format_number(self.__amount)} ({self.__transaction_details})")
 
     def get_dict_version(self):
         transaction_dict = dict(self.__dict__)
         transaction_dict['date'] = transaction_dict.get('date').strftime("%Y-%m-%d")
         return transaction_dict
+
+    def get_date(self) -> datetime:
+        return self.__date
+
+    def get_transaction_type(self) -> str:
+        return self.__transaction_type
+    
+    def get_source(self) -> str:
+        return self.__source
+    
+    def get_amount(self) -> float:
+        return self.__amount
     
     # Allow the private attribut to be accessed for operations like sorted
     @property
